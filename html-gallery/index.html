@@ -11,44 +11,64 @@
   body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
     background-image:radial-gradient(60% 50% at 15% 0%,rgba(123,92,255,.18),transparent 60%),
       radial-gradient(60% 50% at 90% 10%,rgba(255,79,216,.14),transparent 60%)}
-  header{text-align:center;padding:8vh 5vw 4vh}
+  header{text-align:center;padding:8vh 5vw 3vh}
   h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,7vw,5rem);font-weight:800;line-height:.95;
     background:linear-gradient(120deg,#fff,#7b5cff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
   .sub{margin-top:12px;color:var(--mut);font-size:1rem;letter-spacing:.04em}
-  .bar{max-width:520px;margin:26px auto 0;display:flex;gap:10px}
-  input{flex:1;padding:13px 18px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
+  .bar{max-width:720px;margin:24px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  input{flex:1;min-width:200px;padding:13px 18px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
     font-family:inherit;font-size:.95rem;outline:none}
   input:focus{border-color:var(--accent)}
-  .rand{padding:13px 20px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
-    cursor:pointer;font-family:inherit;font-size:.9rem;transition:.2s}
-  .rand:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .grid{max-width:1180px;margin:0 auto;padding:2vh 5vw 10vh;display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-  a.card{position:relative;display:block;background:var(--card);border:1px solid #23232f;border-radius:16px;
-    padding:20px;color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-  a.card::before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
-    background:linear-gradient(135deg,rgba(123,92,255,.25),rgba(255,79,216,.18))}
-  a.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.5)}
-  a.card:hover::before{opacity:1}
-  .num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--accent);position:relative}
-  .name{margin-top:8px;font-size:.98rem;font-weight:500;line-height:1.3;position:relative;min-height:2.4em}
-  .go{margin-top:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);position:relative}
-  .empty{text-align:center;color:var(--mut);padding:40px;grid-column:1/-1}
+  .btn{padding:13px 20px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
+    cursor:pointer;font-family:inherit;font-size:.9rem;transition:.2s;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  /* continue bar */
+  .cont{max-width:720px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:linear-gradient(120deg,rgba(123,92,255,.18),rgba(255,79,216,.12));border:1px solid #3a2f6a;
+    border-radius:14px;padding:14px 18px}
+  .cont[hidden]{display:none}
+  .cont .txt{font-size:.95rem}
+  .cont .txt b{color:#fff}
+  .cbtns{display:flex;gap:8px;flex-shrink:0}
+  .cbtns .btn{padding:9px 16px;font-size:.82rem}
+  .cbtns .x{padding:9px 14px}
+  /* list */
+  .list{max-width:720px;margin:24px auto 0;padding:0 5vw 10vh;display:flex;flex-direction:column;gap:8px}
+  a.row{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid #23232f;border-radius:12px;
+    padding:14px 18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
+  a.row:hover{transform:translateX(4px);border-color:var(--accent);background:#1b1b27}
+  a.row.last{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  a.row .n{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);font-size:1.1rem;min-width:42px}
+  a.row .t{flex:1;font-size:1rem;font-weight:500}
+  a.row .go{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  a.row.last .go{color:#fff}
+  .empty{text-align:center;color:var(--mut);padding:40px}
   footer{text-align:center;color:var(--mut);font-size:.8rem;padding:4vh 5vw 8vh}
+  footer a{color:inherit}
 </style>
 </head>
 <body>
   <header>
     <h1>100 Designs</h1>
-    <div class="sub">A handcrafted gallery — every page its own world. Click any tile to enter.</div>
+    <div class="sub">A handcrafted gallery — every page its own world. Click any row to enter.</div>
     <div class="bar">
       <input id="q" type="text" placeholder="Cari judul… / search titles…" oninput="filter()">
-      <button class="rand" onclick="random()">Random</button>
-      <a class="rand" href="shots.html">Screenshots</a>
+      <button class="btn" onclick="random()">Random</button>
+      <a class="btn" href="shots.html">Screenshots</a>
     </div>
   </header>
-  <main class="grid" id="grid"></main>
-  <footer>design-001 → design-100 · built as 100 standalone HTML files · <a href="shots.html" style="color:inherit">view screenshots &rarr;</a></footer>
+
+  <div id="cont" class="cont" hidden>
+    <span class="txt">Terakhir dibuka: <b id="contName"></b></span>
+    <span class="cbtns">
+      <button class="btn" onclick="openLast()">Buka lagi</button>
+      <button class="btn" onclick="openNext()">Berikutnya &rarr;</button>
+      <button class="btn x" onclick="clearLast()" title="hapus">&times;</button>
+    </span>
+  </div>
+
+  <main class="list" id="list"></main>
+  <footer>design-001 → design-100 · built as 100 standalone HTML files · <a href="shots.html">view screenshots &rarr;</a></footer>
 
 <script>
 const titles = [
@@ -63,25 +83,48 @@ const titles = [
   'Starlight','Papercut','On Air','Aquamarine','Lavender','Monospace Brutal','Gold Leaf','Citrus','Fog','Pebbles',
   'Disco','Parchment','Hologram','Blossom','Voltage','Dune','Hot Pink','Slate','Eclipse','Finale'
 ];
-const grid=document.getElementById('grid');
+const KEY='hy3_last';
+const grid=document.getElementById('list');
 function pad(n){return String(n).padStart(3,'0')}
 function build(list){
   grid.innerHTML='';
   if(!list.length){grid.innerHTML='<div class="empty">No match.</div>';return}
+  const last=localStorage.getItem(KEY);
   list.forEach(([i,t])=>{
+    const file='design-'+pad(i)+'.html';
     const a=document.createElement('a');
-    a.className='card';a.href='design-'+pad(i)+'.html';
-    a.innerHTML='<div class="num">'+pad(i)+'</div><div class="name">'+t+'</div><div class="go">Open &rarr;</div>';
+    a.className='row'+(file===last?' last':'');
+    a.href=file; a.id='row-'+pad(i);
+    a.innerHTML='<span class="n">'+pad(i)+'</span><span class="t">'+t+'</span><span class="go">Buka &rarr;</span>';
+    a.onclick=()=>localStorage.setItem(KEY,file);
     grid.appendChild(a);
   });
+  if(last && document.getElementById('row-'+last.replace('design-','').replace('.html','')))
+    document.getElementById('row-'+last.replace('design-','').replace('.html','')).scrollIntoView({block:'center'});
 }
 function filter(){
   const q=document.getElementById('q').value.trim().toLowerCase();
-  const list=titles.map((t,i)=>[i+1,t]).filter(([i,t])=>t.toLowerCase().includes(q));
-  build(list);
+  build(titles.map((t,i)=>[i+1,t]).filter(([i,t])=>t.toLowerCase().includes(q)));
 }
 function random(){const i=1+Math.floor(Math.random()*100);location.href='design-'+pad(i)+'.html'}
+function showContinue(){
+  const last=localStorage.getItem(KEY);
+  const cont=document.getElementById('cont');
+  if(!last){cont.hidden=true;return}
+  const m=last.match(/design-(\d+)\.html/);
+  const name=m?titles[parseInt(m[1],10)-1]:last;
+  document.getElementById('contName').textContent=last+(name?' — '+name:'');
+  cont.hidden=false;
+}
+function openLast(){const l=localStorage.getItem(KEY);if(l)location.href=l}
+function openNext(){
+  const l=localStorage.getItem(KEY);let n=1;
+  if(l){const m=l.match(/design-(\d+)\.html/);if(m)n=parseInt(m[1],10)+1;if(n>100)n=1}
+  location.href='design-'+pad(n)+'.html';
+}
+function clearLast(){localStorage.removeItem(KEY);document.getElementById('cont').hidden=true}
 build(titles.map((t,i)=>[i+1,t]));
+showContinue();
 </script>
 </body>
 </html>
