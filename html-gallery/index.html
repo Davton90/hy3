@@ -22,6 +22,7 @@
   .btn{padding:13px 20px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
     cursor:pointer;font-family:inherit;font-size:.9rem;transition:.2s;text-decoration:none;display:inline-block}
   .btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.active{background:#ff4fd8;border-color:#ff4fd8;color:#fff}
   /* continue bar */
   .cont{max-width:720px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;
     background:linear-gradient(120deg,rgba(123,92,255,.18),rgba(255,79,216,.12));border:1px solid #3a2f6a;
@@ -32,16 +33,26 @@
   .cbtns{display:flex;gap:8px;flex-shrink:0}
   .cbtns .btn{padding:9px 16px;font-size:.82rem}
   .cbtns .x{padding:9px 14px}
+  /* favorites */
+  .favwrap{max-width:720px;margin:18px auto 0;padding:0 5vw}
+  .favwrap[hidden]{display:none}
+  .favhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .favhead h2{font-family:'Syne',sans-serif;font-size:1.1rem;color:#ff9be8;font-weight:800}
+  .favlist{display:flex;flex-direction:column;gap:8px}
   /* list */
-  .list{max-width:720px;margin:24px auto 0;padding:0 5vw 10vh;display:flex;flex-direction:column;gap:8px}
-  a.row{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid #23232f;border-radius:12px;
-    padding:14px 18px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
-  a.row:hover{transform:translateX(4px);border-color:var(--accent);background:#1b1b27}
-  a.row.last{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-  a.row .n{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);font-size:1.1rem;min-width:42px}
-  a.row .t{flex:1;font-size:1rem;font-weight:500}
-  a.row .go{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-  a.row.last .go{color:#fff}
+  .list{max-width:720px;margin:24px auto 0;padding:0 5vw 4vh;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid #23232f;border-radius:12px;
+    padding:0 16px 0 6px;transition:transform .15s,border-color .15s,background .15s}
+  .row:hover{transform:translateX(4px);border-color:var(--accent);background:#1b1b27}
+  .row.last{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .star{border:none;background:transparent;font-size:1.25rem;line-height:1;cursor:pointer;color:#4a4a5a;
+    padding:14px 8px;transition:color .15s;user-select:none}
+  .star.on{color:#ff4fd8}
+  .link{display:flex;align-items:center;gap:16px;flex:1;text-decoration:none;color:var(--ink);padding:14px 0}
+  .link .n{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);font-size:1.1rem;min-width:42px}
+  .link .t{flex:1;font-size:1rem;font-weight:500}
+  .link .go{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .row.last .link .go{color:#fff}
   .empty{text-align:center;color:var(--mut);padding:40px}
   footer{text-align:center;color:var(--mut);font-size:.8rem;padding:4vh 5vw 8vh}
   footer a{color:inherit}
@@ -50,9 +61,10 @@
 <body>
   <header>
     <h1>100 Designs</h1>
-    <div class="sub">A handcrafted gallery — every page its own world. Click any row to enter.</div>
+    <div class="sub">A handcrafted gallery — every page its own world. Star your favorites.</div>
     <div class="bar">
       <input id="q" type="text" placeholder="Cari judul… / search titles…" oninput="filter()">
+      <button class="btn" id="favToggle" onclick="toggleFavOnly()">Favorit saja</button>
       <button class="btn" onclick="random()">Random</button>
       <a class="btn" href="shots.html">Screenshots</a>
     </div>
@@ -66,6 +78,14 @@
       <button class="btn x" onclick="clearLast()" title="hapus">&times;</button>
     </span>
   </div>
+
+  <section id="favWrap" class="favwrap" hidden>
+    <div class="favhead">
+      <h2>Favorit <span id="favCount"></span></h2>
+      <button class="btn x" onclick="clearFav()" title="hapus semua">&times;</button>
+    </div>
+    <div id="favList" class="favlist"></div>
+  </section>
 
   <main class="list" id="list"></main>
   <footer>design-001 → design-100 · built as 100 standalone HTML files · <a href="shots.html">view screenshots &rarr;</a></footer>
@@ -83,32 +103,76 @@ const titles = [
   'Starlight','Papercut','On Air','Aquamarine','Lavender','Monospace Brutal','Gold Leaf','Citrus','Fog','Pebbles',
   'Disco','Parchment','Hologram','Blossom','Voltage','Dune','Hot Pink','Slate','Eclipse','Finale'
 ];
-const KEY='hy3_last';
+const LKEY='hy3_last', FKEY='hy3_fav';
 const grid=document.getElementById('list');
+let current=titles.map((t,i)=>[i+1,t]);
+let showFavOnly=false;
 function pad(n){return String(n).padStart(3,'0')}
+function getFav(){try{return JSON.parse(localStorage.getItem(FKEY))||[]}catch(e){return[]}}
+function setFav(a){localStorage.setItem(FKEY,JSON.stringify(a))}
+function isFav(f){return getFav().indexOf(f)>-1}
+function toggleFav(file){
+  const a=getFav();const i=a.indexOf(file);
+  if(i>-1)a.splice(i,1);else a.push(file);
+  setFav(a);renderFav();refreshStars();
+}
+function clearFav(){setFav([]);renderFav();refreshStars();
+  if(showFavOnly){showFavOnly=false;document.getElementById('favToggle').classList.remove('active');build(current);}}
+function refreshStars(){
+  document.querySelectorAll('#list .row').forEach(row=>{
+    const link=row.querySelector('a.link');if(!link)return;
+    const on=isFav(link.getAttribute('href'));
+    const star=row.querySelector('.star');
+    star.className='star'+(on?' on':'');star.textContent=on?'★':'☆';
+  });
+}
 function build(list){
   grid.innerHTML='';
   if(!list.length){grid.innerHTML='<div class="empty">No match.</div>';return}
-  const last=localStorage.getItem(KEY);
+  const last=localStorage.getItem(LKEY);
   list.forEach(([i,t])=>{
     const file='design-'+pad(i)+'.html';
-    const a=document.createElement('a');
-    a.className='row'+(file===last?' last':'');
-    a.href=file; a.id='row-'+pad(i);
-    a.innerHTML='<span class="n">'+pad(i)+'</span><span class="t">'+t+'</span><span class="go">Buka &rarr;</span>';
-    a.onclick=()=>localStorage.setItem(KEY,file);
-    grid.appendChild(a);
+    const row=document.createElement('div');
+    row.className='row'+(file===last?' last':'');
+    row.id='row-'+pad(i);
+    const on=isFav(file);
+    row.innerHTML='<button class="star'+(on?' on':'')+'" title="favorit" onclick="toggleFav(\''+file+'\')">'+(on?'★':'☆')+'</button>'+
+      '<a class="link" href="'+file+'"><span class="n">'+pad(i)+'</span><span class="t">'+t+'</span><span class="go">Buka &rarr;</span></a>';
+    grid.appendChild(row);
   });
   if(last && document.getElementById('row-'+last.replace('design-','').replace('.html','')))
     document.getElementById('row-'+last.replace('design-','').replace('.html','')).scrollIntoView({block:'center'});
 }
+function renderFav(){
+  const favs=getFav();
+  const wrap=document.getElementById('favWrap');
+  const fl=document.getElementById('favList');
+  document.getElementById('favCount').textContent='('+favs.length+')';
+  if(!favs.length){wrap.hidden=true;fl.innerHTML='';return}
+  wrap.hidden=false;fl.innerHTML='';
+  favs.forEach(file=>{
+    const m=file.match(/design-(\d+)\.html/);const idx=m?parseInt(m[1],10):0;
+    const title=m?titles[idx-1]:file;
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<button class="star on" title="hapus favorit" onclick="toggleFav(\''+file+'\')">★</button>'+
+      '<a class="link" href="'+file+'"><span class="n">'+pad(idx)+'</span><span class="t">'+title+'</span><span class="go">Buka &rarr;</span></a>';
+    fl.appendChild(row);
+  });
+}
 function filter(){
   const q=document.getElementById('q').value.trim().toLowerCase();
-  build(titles.map((t,i)=>[i+1,t]).filter(([i,t])=>t.toLowerCase().includes(q)));
+  current=titles.map((t,i)=>[i+1,t]).filter(([i,t])=>t.toLowerCase().includes(q));
+  if(showFavOnly)current=current.filter(([i])=>isFav('design-'+pad(i)+'.html'));
+  build(current);
+}
+function toggleFavOnly(){
+  showFavOnly=!showFavOnly;
+  document.getElementById('favToggle').classList.toggle('active',showFavOnly);
+  filter();
 }
 function random(){const i=1+Math.floor(Math.random()*100);location.href='design-'+pad(i)+'.html'}
 function showContinue(){
-  const last=localStorage.getItem(KEY);
+  const last=localStorage.getItem(LKEY);
   const cont=document.getElementById('cont');
   if(!last){cont.hidden=true;return}
   const m=last.match(/design-(\d+)\.html/);
@@ -116,15 +180,14 @@ function showContinue(){
   document.getElementById('contName').textContent=last+(name?' — '+name:'');
   cont.hidden=false;
 }
-function openLast(){const l=localStorage.getItem(KEY);if(l)location.href=l}
+function openLast(){const l=localStorage.getItem(LKEY);if(l)location.href=l}
 function openNext(){
-  const l=localStorage.getItem(KEY);let n=1;
+  const l=localStorage.getItem(LKEY);let n=1;
   if(l){const m=l.match(/design-(\d+)\.html/);if(m)n=parseInt(m[1],10)+1;if(n>100)n=1}
   location.href='design-'+pad(n)+'.html';
 }
-function clearLast(){localStorage.removeItem(KEY);document.getElementById('cont').hidden=true}
-build(titles.map((t,i)=>[i+1,t]));
-showContinue();
+function clearLast(){localStorage.removeItem(LKEY);document.getElementById('cont').hidden=true}
+build(current);renderFav();showContinue();
 </script>
 </body>
 </html>
