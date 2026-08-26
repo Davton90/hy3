@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawaii</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'M PLUS Rounded 1c',sans-serif;background:linear-gradient(160deg,#ffe1f0,#e1f0ff);
+    color:#6a4a6a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6vw;overflow:hidden}
+  .face{font-family:'Mochiy Pop One',sans-serif;width:140px;height:140px;border-radius:50%;background:#fff;
+    margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:4rem;
+    box-shadow:0 14px 30px rgba(255,140,200,.4);position:relative;animation:bob 4s ease-in-out infinite}
+  .face::before,.face::after{content:"";position:absolute;top:48px;width:14px;height:14px;border-radius:50%;background:#ff7ab0}
+  .face::before{left:42px}.face::after{right:42px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .card{position:relative;z-index:2;text-align:center;max-width:520px;background:#fff;border-radius:34px;
+    padding:44px 48px;box-shadow:0 26px 60px rgba(180,140,200,.3)}
+  h1{font-family:'Mochiy Pop One',sans-serif;font-size:clamp(2.4rem,8vw,4.4rem);color:#ff7ab0;line-height:1}
+  p{margin-top:14px;font-size:1.05rem;font-weight:500;line-height:1.5}
+  a{display:inline-block;margin-top:24px;padding:13px 34px;background:#a8e6cf;color:#3a6a5a;
+    text-decoration:none;border-radius:999px;font-weight:700;font-size:.95rem;transition:.2s}
+  a:hover{transform:scale(1.05)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="face">&#9786;</div>
+    <h1>Kawaii</h1>
+    <p>Small, round, and unbearably friendly. A design that wants to be your friend, not your funnel.</p>
+    <a href="index.html">Hug &rarr;</a>
+  </div>
+</body>
+</html>

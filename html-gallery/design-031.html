@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Craft</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Comfortaa',sans-serif;background:#fce4ec;color:#5a3a4a;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:6vw;overflow:hidden}
+  .stack{position:relative;width:min(560px,100%)}
+  .layer{background:#fff;border-radius:26px;padding:50px 46px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .l1{position:absolute;inset:0;background:#ffd1dc;transform:rotate(-5deg);z-index:-1;border-radius:26px}
+  .l2{position:absolute;inset:0;background:#c5e1f5;transform:rotate(4deg);z-index:-2;border-radius:26px}
+  h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;color:#d81b60;line-height:1}
+  p{margin-top:16px;font-size:1.05rem;line-height:1.6}
+  .row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  a{padding:12px 30px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.85rem}
+  .x1{background:#d81b60;color:#fff}.x2{background:#c5e1f5;color:#3a4a5a}
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="layer l1"></div><div class="layer l2"></div>
+    <div class="layer">
+      <h1>Paper<br>Craft</h1>
+      <p>Hand-cut, gently stacked, a little imperfect on purpose. The charm is in the seams.</p>
+      <div class="row"><a class="x1" href="index.html">Make</a><a class="x2" href="index.html">Learn</a></div>
+    </div>
+  </div>
+</body>
+</html>

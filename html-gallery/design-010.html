@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marble & Gold</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;min-height:100vh;color:#3a3226;overflow:hidden;
+    background:
+      radial-gradient(60% 60% at 20% 20%,#ffffff,transparent 60%),
+      radial-gradient(50% 50% at 85% 80%,#efe7da,transparent 60%),
+      linear-gradient(135deg,#fbf9f5,#e9e2d6)}
+  .vein{position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(115deg,transparent 49.6%,rgba(180,160,120,.35) 50%,transparent 50.4%),
+      linear-gradient(60deg,transparent 49.7%,rgba(180,160,120,.25) 50%,transparent 50.3%);
+    background-size:300px 300px,420px 420px}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vw}
+  .crest{width:64px;height:64px;border-radius:50%;border:2px solid #b08d3c;
+    display:flex;align-items:center;justify-content:center;color:#b08d3c;font-size:1.6rem;margin-bottom:26px}
+  h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:500;line-height:1;letter-spacing:.01em}
+  .gold{background:linear-gradient(120deg,#b08d3c,#e9c46a,#b08d3c);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  p{margin-top:18px;max-width:34ch;font-style:italic;font-size:1.35rem;line-height:1.5;color:#6a5d48}
+  .rule{width:80px;height:1px;background:#b08d3c;margin:26px 0}
+  a{color:#8a6d2b;letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;text-decoration:none;
+    border-bottom:1px solid #b08d3c;padding-bottom:4px}
+</style>
+</head>
+<body>
+  <div class="vein"></div>
+  <div class="wrap">
+    <div class="crest">&#10070;</div>
+    <h1>Marble<br><span class="gold">&amp; Gold</span></h1>
+    <div class="rule"></div>
+    <p>Quiet luxury is not louder wealth — it is the confidence to say less.</p>
+    <p style="margin-top:28px"><a href="index.html">Enter the atrium</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'VT323',monospace;background:#08121a;color:#39ff14;min-height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  body::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(57,255,20,.06) 0 2px,transparent 2px 5px)}
+  h1{font-family:'Press Start 2P',cursive;font-size:clamp(1.4rem,5vw,3rem);line-height:1.4;color:#39ff14;
+    text-shadow:3px 3px 0 #ff00a0;z-index:2;text-align:center}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  p{font-size:1.5rem;margin-top:20px;color:#a6ffb0;line-height:1.4}
+  .blink{animation:bl 1s step-end infinite}
+  @keyframes bl{50%{opacity:0}}
+  a{display:inline-block;margin-top:30px;font-family:'Press Start 2P',cursive;font-size:.7rem;
+    padding:16px 24px;background:#ff00a0;color:#08121a;text-decoration:none;transition:.2s}
+  a:hover{background:#39ff14}
+  .score{position:absolute;top:18px;left:20px;font-size:1.4rem;z-index:2}
+</style>
+</head>
+<body>
+  <div class="score">SCORE 01337</div>
+  <div class="wrap">
+    <h1>ARCADE</h1>
+    <p>Insert coin to continue the lovely static of a simpler screen.<span class="blink">_</span></p>
+    <a href="index.html">START</a>
+  </div>
+</body>
+</html>

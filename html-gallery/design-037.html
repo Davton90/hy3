@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirage</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Spectral',serif;background:linear-gradient(180deg,#f6d9a0,#e8a96b 55%,#c9743f);
+    color:#3a2008;min-height:100vh;overflow:hidden;position:relative}
+  .heat{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.06) 6px 7px);
+    animation:sh 6s ease-in-out infinite}
+  @keyframes sh{50%{transform:translateY(8px)}}
+  .sun{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,#fff3c4,#f6c453);box-shadow:0 0 100px #f6c45399;filter:blur(2px)}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-end;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.4rem,13vw,10rem);font-weight:500;line-height:.9;color:#fff;
+    text-shadow:0 10px 40px rgba(120,60,10,.4)}
+  p{margin-top:18px;max-width:40ch;font-style:italic;font-size:1.3rem;line-height:1.5;color:#5a3410}
+  a{margin-top:28px;padding:14px 40px;background:#3a2008;color:#f6d9a0;text-decoration:none;border-radius:999px;
+    letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="heat"></div><div class="sun"></div>
+  <div class="wrap">
+    <h1>Mirage</h1>
+    <p>The horizon keeps promising water and delivers only more light. Still, we walk toward it.</p>
+    <a href="index.html">Keep walking</a>
+  </div>
+</body>
+</html>

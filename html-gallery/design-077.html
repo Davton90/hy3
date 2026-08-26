@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubblegum</title>
+<link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Sniglet',cursive;background:linear-gradient(160deg,#ffd1ec,#ffb3d9);color:#a0306a;
+    min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+  .g{position:absolute;border-radius:50%;box-shadow:inset -12px -12px 0 rgba(0,0,0,.06)}
+  .g1{width:260px;height:260px;background:radial-gradient(circle at 35% 30%,#ff9ec9,#ff5fae);left:-40px;top:10%;animation:p 6s ease-in-out infinite}
+  .g2{width:200px;height:200px;background:radial-gradient(circle at 35% 30%,#b3e6ff,#5fc8ff);right:2%;bottom:8%;animation:p 7s ease-in-out infinite reverse}
+  @keyframes p{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+  .card{position:relative;z-index:2;background:#fff;border-radius:40px;padding:54px 58px;max-width:560px;text-align:center;
+    box-shadow:0 24px 0 #ff7ac0,0 40px 60px rgba(160,48,106,.25)}
+  h1{font-size:clamp(3rem,9vw,6rem);color:#ff5fae;line-height:1}
+  p{margin-top:16px;font-size:1.15rem;color:#a0306a}
+  a{display:inline-block;margin-top:26px;padding:14px 38px;background:#ff5fae;color:#fff;text-decoration:none;
+    border-radius:999px;font-size:1.1rem;transition:.2s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="g g1"></div><div class="g g2"></div>
+  <div class="card">
+    <h1>Bubble&shy;gum</h1>
+    <p>Pop, stretch, and a color that tastes like childhood. Pure, glossy, unserious joy.</p>
+    <a href="index.html">Pop it</a>
+  </div>
+</body>
+</html>

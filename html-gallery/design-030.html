@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Swirl</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Sora',sans-serif;color:#fff;min-height:100vh;overflow:hidden;
+    background:conic-gradient(from 0deg at 50% 50%,#2b0a4a,#7b1fa2,#2196f3,#00bcd4,#2b0a4a);
+    display:flex;align-items:center;justify-content:center}
+  .swirl{position:absolute;width:120vmin;height:120vmin;border-radius:50%;
+    background:conic-gradient(from 0deg,#fff2,#0000 30%,#fff3,#0000 60%);animation:spin 24s linear infinite;
+    mix-blend-mode:overlay}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  h1{font-size:clamp(3rem,11vw,8rem);font-weight:700;line-height:.95;
+    background:linear-gradient(120deg,#fff,#9be7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{margin:18px auto 0;max-width:40ch;line-height:1.65;opacity:.92}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;border-radius:999px;background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{background:rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+  <div class="swirl"></div>
+  <div class="wrap">
+    <h1>Cosmic<br>Swirl</h1>
+    <p>The universe does not repeat itself, yet every spiral finds the same graceful curve. So do we.</p>
+    <a href="index.html">Orbit</a>
+  </div>
+</body>
+</html>

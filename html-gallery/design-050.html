@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:radial-gradient(80% 80% at 50% 100%,#3a0d00,#0a0402);
+    color:#ffd9b0;min-height:100vh;overflow:hidden;position:relative}
+  .ember{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ff7a18;
+    box-shadow:0 0 10px #ff7a18;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.4rem,13vw,10rem);font-weight:300;line-height:.9;color:#fff;
+    text-shadow:0 0 40px rgba(255,122,24,.7)}
+  p{margin-top:18px;max-width:40ch;font-weight:300;line-height:1.7;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;border:1px solid #ff7a18;color:#ffd9b0;
+    text-decoration:none;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#ff7a18;color:#1a0800}
+</style>
+</head>
+<body>
+  <script>
+    for(var i=0;i<40;i++){var e=document.createElement('div');e.className='ember';
+      e.style.left=Math.random()*100+'%';e.style.animationDuration=(5+Math.random()*7)+'s';
+      e.style.animationDelay=(-Math.random()*10)+'s';
+      var s=3+Math.random()*6;e.style.width=e.style.height=s+'px';document.body.appendChild(e);}
+  </script>
+  <div class="wrap">
+    <h1>Ember</h1>
+    <p>From ash, a small warm defiance. Even at the end of the fire, one coal refuses to go dark.</p>
+    <a href="index.html">Warm your hands</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiss</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Archivo',sans-serif;background:#f4f4f2;color:#111;min-height:100vh;padding:5vw;
+    display:grid;grid-template-rows:auto 1fr auto;gap:30px}
+  header{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:14px;
+    font-weight:800;letter-spacing:-.02em}
+  .big{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+  h1{grid-column:1/13;font-size:clamp(3.6rem,17vw,15rem);font-weight:800;line-height:.84;letter-spacing:-.03em}
+  .red{color:#e1261c}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:2px solid #111;padding-top:18px}
+  .meta div{font-size:.85rem;line-height:1.5}
+  .meta b{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#e1261c;margin-bottom:6px}
+</style>
+</head>
+<body>
+  <header><span>STUDIO GRID</span><span>2026</span></header>
+  <div class="big"><h1>SWISS<br>PRE<span class="red">CISION</span></h1></div>
+  <div class="meta">
+    <div><b>Grid</b>Twelve columns, no exceptions. Order is a kindness to the eye.</div>
+    <div><b>Color</b>Black, white, and exactly one red. That is the whole palette.</div>
+    <div><b>Type</b>One grotesque, two weights, infinite clarity.</div>
+  </div>
+</body>
+</html>

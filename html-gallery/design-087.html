@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Leaf</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cinzel',serif;background:radial-gradient(80% 80% at 50% 30%,#1a1408,#0a0703);
+    color:#e8c873;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8vw;position:relative;overflow:hidden}
+  .glow{position:absolute;width:50vmin;height:50vmin;left:50%;top:42%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(232,200,115,.35),transparent 60%);filter:blur(18px)}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:640px}
+  .kick{letter-spacing:.5em;text-transform:uppercase;font-size:.7rem;color:#b8902f}
+  h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:700;line-height:.95;margin:14px 0;
+    background:linear-gradient(180deg,#f6e3a0,#b8902f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{margin:18px auto 0;max-width:40ch;font-size:1.05rem;line-height:1.7;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #b8902f;color:#e8c873;
+    text-decoration:none;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#b8902f;color:#0a0703}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="kick">Atelier</div>
+    <h1>Gold Leaf</h1>
+    <p>Applied by hand, one sheet at a time. The gleam is not decoration — it is the point.</p>
+    <a href="index.html">Admire</a>
+  </div>
+</body>
+</html>

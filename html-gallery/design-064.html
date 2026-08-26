@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polaroid</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#3a4a5a;min-height:100vh;display:flex;
+    align-items:center;justify-content:center;padding:6vw;perspective:1000px}
+  .pic{width:min(380px,100%);background:#fff;padding:16px 16px 60px;box-shadow:0 30px 60px rgba(0,0,0,.4);
+    transform:rotate(-4deg);position:relative}
+  .pic::after{content:"";position:absolute;bottom:14px;right:18px;width:50px;height:22px;
+    background:repeating-linear-gradient(45deg,#ff5d5d 0 4px,transparent 4px 8px)}
+  .img{aspect-ratio:1/1;background:linear-gradient(160deg,#ff9a8b,#ff6a88 50%,#ff99ac);position:relative;overflow:hidden}
+  .sun{position:absolute;left:30%;top:30%;width:60px;height:60px;border-radius:50%;background:#fff6c4;box-shadow:0 0 30px #fff6c4}
+  .hill{position:absolute;bottom:0;left:0;right:0;height:40%;background:#c84b6e}
+  .cap{font-family:'Caveat',cursive;font-size:1.6rem;color:#334;margin-top:14px;text-align:center}
+  .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(3deg);background:#ffe14d;
+    color:#222;font-size:.6rem;letter-spacing:.2em;padding:5px 12px}
+</style>
+</head>
+<body>
+  <div class="pic">
+    <div class="tag">SUMMER 94</div>
+    <div class="img"><div class="sun"></div><div class="hill"></div></div>
+    <div class="cap">the day the sky turned pink</div>
+  </div>
+</body>
+</html>

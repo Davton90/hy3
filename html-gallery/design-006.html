@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Halves</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Bebas Neue',sans-serif;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .half{padding:8vw 5vw;display:flex;flex-direction:column;justify-content:center;color:#fff}
+  .l{background:#ff4d2e}
+  .r{background:#101418}
+  h1{font-size:clamp(3rem,12vw,11rem);line-height:.9;letter-spacing:.02em}
+  .l h1{text-align:right}
+  .small{margin-top:24px;font-size:1rem;letter-spacing:.25em;text-transform:uppercase;opacity:.85}
+  .l .small{text-align:right}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#fff;margin-right:10px;vertical-align:middle}
+  @media(max-width:720px){body{grid-template-columns:1fr}.l h1{text-align:left}.l .small{text-align:left}}
+</style>
+</head>
+<body>
+  <div class="half l">
+    <h1>WARM<br>WILD</h1>
+    <div class="small"><span class="dot"></span>The first half of the story</div>
+  </div>
+  <div class="half r">
+    <h1>COOL<br>CALM</h1>
+    <div class="small">The second half, still unwritten</div>
+  </div>
+</body>
+</html>

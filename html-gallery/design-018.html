@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sun & Shadow</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Bodoni Moda',serif;background:#f0e6d2;color:#1a1a1a;min-height:100vh;
+    display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .l{background:#f0e6d2;padding:9vw 6vw;display:flex;flex-direction:column;justify-content:center}
+  .r{background:#1a1a1a;color:#f0e6d2;padding:9vw 6vw;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:inset 8px 0 0 #c9a14a}
+  h1{font-size:clamp(3rem,9vw,7rem);line-height:.9;font-weight:500}
+  .r h1{font-style:italic}
+  p{margin-top:20px;font-size:1.15rem;line-height:1.7;max-width:34ch}
+  .kick{letter-spacing:.4em;text-transform:uppercase;font-size:.7rem;opacity:.6;margin-bottom:18px}
+  a{margin-top:28px;display:inline-block;align-self:flex-start;padding:13px 34px;border-radius:999px;
+    text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}
+  .l a{background:#1a1a1a;color:#f0e6d2}.r a{border:1px solid #c9a14a;color:#c9a14a}
+  @media(max-width:720px){body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="l">
+    <div class="kick">Chapter One</div>
+    <h1>Sun</h1>
+    <p>Warmth arrives without asking. It lands on the page, on the skin, on the small honest things we forget to notice.</p>
+    <a href="index.html">Continue</a>
+  </div>
+  <div class="r">
+    <div class="kick">Chapter Two</div>
+    <h1>Shadow</h1>
+    <p>And where the light cannot reach, the shape of everything else is revealed. Contrast is the teacher.</p>
+    <a href="index.html">Continue</a>
+  </div>
+</body>
+</html>

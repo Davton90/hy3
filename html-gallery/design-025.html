@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;color:#ecd9ff;min-height:100vh;overflow:hidden;
+    background:radial-gradient(70% 70% at 50% 0%,#3a1a5e,transparent 70%),linear-gradient(160deg,#160a26,#0a0512)}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  .ring{position:absolute;width:60vmin;height:60vmin;border:1px solid rgba(180,130,255,.25);border-radius:50%;
+    animation:spin 30s linear infinite}
+  .ring2{width:80vmin;height:80vmin;border-color:rgba(180,130,255,.15);animation-duration:48s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{font-size:clamp(3.4rem,12vw,9rem);font-weight:500;line-height:.95;font-style:italic;
+    background:linear-gradient(120deg,#fff,#b482ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{margin-top:22px;max-width:40ch;font-size:1.4rem;line-height:1.6;opacity:.85}
+  a{margin-top:32px;padding:13px 38px;border:1px solid #b482ff;border-radius:999px;color:#ecd9ff;
+    text-decoration:none;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#b482ff22}
+</style>
+</head>
+<body>
+  <div class="ring"></div><div class="ring ring2"></div>
+  <div class="wrap">
+    <h1>Velvet<br>Night</h1>
+    <p>There is a kind of luxury that asks for nothing, only that you stay a while and let the dark feel expensive.</p>
+    <a href="index.html">Stay</a>
+  </div>
+</body>
+</html>

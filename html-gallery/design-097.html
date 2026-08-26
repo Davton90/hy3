@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Pink</title>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Grotesk',sans-serif;background:#14000f;color:#ff4fd8;min-height:100vh;overflow:hidden;
+    position:relative;display:flex;align-items:center;justify-content:center}
+  .glow{position:absolute;width:60vmin;height:60vmin;left:50%;top:45%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(255,79,216,.4),transparent 60%);filter:blur(24px);
+    animation:pulse 5s ease-in-out infinite}
+  @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.12)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:9vw}
+  h1{font-family:'Monoton',cursive;font-size:clamp(3rem,13vw,9rem);line-height:1.1;color:#ff4fd8;
+    text-shadow:0 0 30px #ff4fd888}
+  p{margin-top:18px;font-size:1.05rem;line-height:1.7;max-width:40ch;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;border:2px solid #ff4fd8;color:#ff4fd8;
+    text-decoration:none;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#ff4fd8;color:#14000f;box-shadow:0 0 26px #ff4fd8}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <h1>HOT<br>PINK</h1>
+    <p>Loud, lovely, and a little dangerous. The color that refuses to be background.</p>
+    <a href="index.html">Turn it up</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Float Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Epilogue',sans-serif;min-height:100vh;overflow:hidden;color:#eaf2ff;
+    background:linear-gradient(160deg,#0a1230,#1a2a6c 60%,#3a1c71)}
+  .orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;mix-blend-mode:screen}
+  .o1{width:300px;height:300px;background:#3fa9ff;left:5%;top:20%;animation:f 9s ease-in-out infinite}
+  .o2{width:260px;height:260px;background:#b14bff;right:8%;top:55%;animation:f 11s ease-in-out infinite reverse}
+  .o3{width:220px;height:220px;background:#21d4c4;left:40%;bottom:5%;animation:f 8s ease-in-out infinite}
+  @keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6vw}
+  .cards{display:flex;flex-direction:column;gap:22px;width:min(480px,100%)}
+  .c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);border-radius:22px;padding:30px 34px;animation:r 1s cubic-bezier(.2,.7,.2,1) both}
+  .c:nth-child(2){animation-delay:.12s}.c:nth-child(3){animation-delay:.24s}
+  @keyframes r{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+  h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;line-height:1;
+    background:linear-gradient(120deg,#fff,#7fd5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .c p{font-size:1rem;opacity:.85;line-height:1.55}
+  .c span{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+  a{display:inline-block;margin-top:22px;padding:13px 34px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.5);border-radius:999px;color:#fff;text-decoration:none;
+    letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="wrap"><div class="cards">
+    <div class="c"><span>Signal</span><h1>Float<br>Glass</h1></div>
+    <div class="c"><p>Three panes of light, suspended in a twilight gradient. Each one holds a single calm thought.</p>
+      <a href="index.html">Open all</a></div>
+  </div></div>
+</body>
+</html>

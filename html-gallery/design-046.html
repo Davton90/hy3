@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confetti</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Bungee',cursive;background:#1b1035;color:#fff;min-height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .c{position:absolute;width:14px;height:14px;top:-20px;animation:fall linear infinite;border-radius:2px}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  h1{font-family:'Bungee Shade',cursive;font-size:clamp(3rem,12vw,8rem);line-height:1;color:#ffd23f;
+    text-shadow:0 0 20px #ff3da6}
+  p{font-size:1rem;margin-top:18px;color:#9be7ff;letter-spacing:.04em;font-family:sans-serif}
+  a{display:inline-block;margin-top:28px;padding:16px 40px;background:#ff3da6;color:#fff;text-decoration:none;
+    border-radius:999px;font-size:1rem;transition:.2s}
+  a:hover{transform:scale(1.06);background:#ffd23f;color:#1b1035}
+</style>
+</head>
+<body>
+  <script>
+    var cols=['#ff3da6','#ffd23f','#3da6ff','#3dff9e','#ff7a3d'];
+    for(var i=0;i<60;i++){var d=document.createElement('div');d.className='c';
+      d.style.left=Math.random()*100+'%';d.style.background=cols[i%5];
+      d.style.animationDuration=(3+Math.random()*4)+'s';d.style.animationDelay=(-Math.random()*7)+'s';
+      var s=8+Math.random()*14;d.style.width=d.style.height=s+'px';document.body.appendChild(d);}
+  </script>
+  <div class="wrap">
+    <h1>PARTY<br>TIME</h1>
+    <p>something good just happened — or is about to</p>
+    <a href="index.html">Celebrate</a>
+  </div>
+</body>
+</html>

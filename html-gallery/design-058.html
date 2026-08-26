@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Nine</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Quicksand',sans-serif;background:linear-gradient(180deg,#aee3ff,#e8f6ff 70%,#ffffff);
+    color:#3a5a7a;min-height:100vh;overflow:hidden;position:relative}
+  .cloud{position:absolute;background:#fff;border-radius:50%;filter:blur(2px);opacity:.9;
+    box-shadow:60px 10px 0 -6px #fff,-60px 14px 0 -10px #fff}
+  .c1{width:140px;height:140px;left:10%;top:18%;animation:drift 14s ease-in-out infinite}
+  .c2{width:100px;height:100px;right:14%;top:30%;animation:drift 18s ease-in-out infinite reverse}
+  .c3{width:120px;height:120px;left:30%;bottom:14%;animation:drift 16s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(40px)}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3rem,10vw,7rem);font-weight:700;color:#5a8ab0;line-height:1}
+  p{margin-top:18px;max-width:38ch;font-size:1.1rem;font-weight:500;line-height:1.6}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;background:#7ec8ff;color:#fff;text-decoration:none;
+    border-radius:999px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.76rem;transition:.25s}
+  a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(126,200,255,.5)}
+</style>
+</head>
+<body>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="wrap">
+    <h1>Cloud<br>Nine</h1>
+    <p>Soft, weightless, unhurried. A little weather we can carry with us indoors.</p>
+    <a href="index.html">Float</a>
+  </div>
+</body>
+</html>

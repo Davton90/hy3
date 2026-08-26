@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screenshot Gallery — 100 Designs</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0a0a0f;--card:#15151f;--ink:#f0f0f5;--mut:#8a8aa0;--accent:#7b5cff}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+    background-image:radial-gradient(60% 50% at 15% 0%,rgba(123,92,255,.18),transparent 60%),
+      radial-gradient(60% 50% at 90% 10%,rgba(255,79,216,.14),transparent 60%)}
+  header{text-align:center;padding:8vh 5vw 3vh}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;line-height:.95;
+    background:linear-gradient(120deg,#fff,#7b5cff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:12px;color:var(--mut);font-size:1rem}
+  .bar{max-width:540px;margin:24px auto 0;display:flex;gap:10px}
+  input{flex:1;padding:13px 18px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
+    font-family:inherit;font-size:.95rem;outline:none}
+  input:focus{border-color:var(--accent)}
+  .grid{max-width:1280px;margin:0 auto;padding:3vh 4vw 10vh;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+  .shot{position:relative;display:block;background:var(--card);border:1px solid #23232f;border-radius:14px;
+    overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .shot:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#1c1c28}
+  .meta{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;display:flex;justify-content:space-between;
+    align-items:center;font-size:.8rem;background:linear-gradient(transparent,rgba(10,10,15,.85));
+    pointer-events:none}
+  .meta .n{font-family:'Syne',sans-serif;font-weight:800;color:#fff}
+  .meta .t{color:#cfcfe0;font-size:.74rem;max-width:70%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(5,5,8,.92);display:none;align-items:center;justify-content:center;
+    flex-direction:column;z-index:50;padding:4vw}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:78vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb .row{margin-top:16px;display:flex;gap:12px}
+  .lb a{padding:11px 22px;border-radius:999px;border:1px solid #2a2a3a;background:#15151f;color:var(--ink);
+    text-decoration:none;font-size:.85rem;transition:.2s}
+  .lb a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lb .x{position:absolute;top:18px;right:22px;font-size:1.6rem;color:#fff;cursor:pointer;background:none;border:none}
+  footer{text-align:center;color:var(--mut);font-size:.8rem;padding:4vh 5vw 8vh}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Screenshot Gallery</h1>
+    <div class="sub">All 101 rendered pages — click any thumbnail to open its screenshot.</div>
+    <div class="bar"><input id="q" type="text" placeholder="Filter by number or title…" oninput="filter()"></div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer>screenshots/ · index + design-001 → design-100</footer>
+
+  <div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+    <button class="x" onclick="closeLb()">&times;</button>
+    <img id="lbImg" src="" alt="">
+    <div class="row">
+      <a id="lbOpen" href="#" target="_blank">Open screenshot file</a>
+      <a id="lbPage" href="#" target="_blank">Open design page</a>
+    </div>
+  </div>
+
+<script>
+const titles = [
+  'Aurora Drift','Concrete Verse','The Paper Hour','Neon Grid','Soft Bloom','Two Halves','Liquid Glass','Midnight Sun','Null State','Marble & Gold',
+  'Starfield','Solstice','Forest Floor','Blueprint','Pop Candy','Ink Wash','Glitch City','Sun & Shadow','Deep Ocean','Memphis',
+  'The Cover','Mesh Bloom','The Gazette','Holo','Velvet Night','Arcade','Botanica','Monolith','Sunset Stripes','Cosmic Swirl',
+  'Paper Craft','Plain Sans','Noir','Tropic','Vapor','Float Glass','Mirage','Swiss','Borealis','Postcard',
+  'Crimson','Pixel','Linen','Tokyo Neon','Cyanotype','Confetti','One Word','Gradient Type','Frost','Ember',
+  'Risograph','Clay','Zine','Obsidian','Geometry','Romance','Circuit','Cloud Nine','Field Order','Mosaic',
+  'Aqua','Sandstone','Neon Jungle','Polaroid','Midnight Mass','Marshmallow','Specimen','Midnight Blue','Panel','Silk',
+  'Topography','Kawaii','Aurora Lines','Terracotta','Tron','The Quarterly','Bubblegum','Wild','Chrome','Poster',
+  'Starlight','Papercut','On Air','Aquamarine','Lavender','Monospace Brutal','Gold Leaf','Citrus','Fog','Pebbles',
+  'Disco','Parchment','Hologram','Blossom','Voltage','Dune','Hot Pink','Slate','Eclipse','Finale'
+];
+const list = [{n:'index', t:'Index' , file:'index'}].concat(
+  titles.map((t,i)=>({n:'design-'+String(i+1).padStart(3,'0'), t:t, file:'design-'+String(i+1).padStart(3,'0')}))
+);
+const grid=document.getElementById('grid');
+function build(items){
+  grid.innerHTML='';
+  if(!items.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#8a8aa0;padding:40px">No match.</div>';return}
+  items.forEach(it=>{
+    const a=document.createElement('div'); a.className='shot';
+    a.innerHTML='<img loading="lazy" src="screenshots/'+it.file+'.png" alt="'+it.t+'">'+
+      '<div class="meta"><span class="n">'+it.n+'</span><span class="t">'+it.t+'</span></div>';
+    a.onclick=()=>openLb(it);
+    grid.appendChild(a);
+  });
+}
+function filter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  build(list.filter(it=>it.n.toLowerCase().includes(q)||it.t.toLowerCase().includes(q)));
+}
+const lb=document.getElementById('lb');
+function openLb(it){
+  document.getElementById('lbImg').src='screenshots/'+it.file+'.png';
+  document.getElementById('lbOpen').href='screenshots/'+it.file+'.png';
+  document.getElementById('lbPage').href=it.file+'.html';
+  lb.classList.add('open');
+}
+function closeLb(){lb.classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+build(list);
+</script>
+</body>
+</html>

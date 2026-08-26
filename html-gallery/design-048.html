@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradient Type</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Syne',sans-serif;background:#0a0a0a;min-height:100vh;display:flex;align-items:center;
+    justify-content:center;overflow:hidden;position:relative}
+  .g{position:absolute;inset:-20%;background:conic-gradient(from 0deg,#ff006e,#fb5607,#ffbe0b,#06d6a0,#118ab2,#8338ec,#ff006e);
+    filter:blur(70px);opacity:.8;animation:spin 20s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  h1{font-size:clamp(3rem,13vw,9rem);font-weight:800;line-height:.9;letter-spacing:-.02em;
+    background:linear-gradient(120deg,#ff006e,#ffbe0b,#06d6a0,#118ab2);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  p{margin-top:20px;color:#ddd;max-width:40ch;line-height:1.6;font-family:'Syne',sans-serif;font-weight:400}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;border-radius:999px;background:#fff;color:#0a0a0a;
+    text-decoration:none;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.76rem;transition:.25s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="g"></div>
+  <div class="wrap">
+    <h1>COLOR<br>FIELD</h1>
+    <p>Sometimes the type is the only image you need. Let the gradient do the rest.</p>
+    <a href="index.html">Explore</a>
+  </div>
+</body>
+</html>

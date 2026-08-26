@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blossom</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Shippori Mincho',serif;background:linear-gradient(160deg,#ffe6ef,#ffd0e0 60%,#f7b8d2);
+    color:#7a3550;min-height:100vh;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+  .petal{position:absolute;width:18px;height:18px;background:#ff9ec4;border-radius:50% 0 50% 50%;
+    opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:620px;padding:9vw}
+  .kanji{font-size:2.4rem;color:#d36a93;margin-bottom:10px}
+  h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:700;line-height:.95;color:#a83a6a}
+  p{margin-top:18px;font-size:1.2rem;line-height:1.6;color:#7a3550}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;background:#a83a6a;color:#ffe6ef;text-decoration:none;
+    border-radius:999px;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <script>
+    for(var i=0;i<26;i++){var p=document.createElement('div');p.className='petal';
+      p.style.left=Math.random()*100+'%';p.style.animationDuration=(7+Math.random()*7)+'s';
+      p.style.animationDelay=(-Math.random()*12)+'s';var s=12+Math.random()*14;p.style.width=p.style.height=s+'px';
+      document.body.appendChild(p);}
+  </script>
+  <div class="wrap">
+    <div class="kanji">&#27165;</div>
+    <h1>Blossom</h1>
+    <p>Petals fall not because they are tired, but because the tree trusts the spring will return.</p>
+    <a href="index.html">Wait</a>
+  </div>
+</body>
+</html>

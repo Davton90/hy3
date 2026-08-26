@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Mass</title>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;background:radial-gradient(80% 80% at 50% 0%,#2a0608,#0a0203);
+    color:#e8c9a0;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+  .candle{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:14px;height:60px;border-radius:6px;
+    background:linear-gradient(#fff3c4,#e8a23a);box-shadow:0 0 40px #ff9d3a;animation:flick 2s ease-in-out infinite}
+  .candle::before{content:"";position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:8px;height:18px;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffd76a;filter:blur(2px)}
+  @keyframes flick{0%,100%{opacity:.85}50%{opacity:1;transform:translateX(-50%) scaleY(1.06)}}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:640px;padding:9vw}
+  h1{font-family:'Pirata One',cursive;font-size:clamp(3.4rem,13vw,9rem);line-height:.95;color:#c0392b;
+    text-shadow:0 0 30px rgba(192,57,43,.5)}
+  p{margin-top:18px;font-style:italic;font-size:1.3rem;line-height:1.6;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #c0392b;color:#e8c9a0;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#c0392b;color:#0a0203}
+</style>
+</head>
+<body>
+  <div class="candle"></div>
+  <div class="wrap">
+    <h1>Midnight</h1>
+    <p>In the small hours the cathedral is empty and the candle does the only preaching that matters.</p>
+    <a href="index.html">Enter</a>
+  </div>
+</body>
+</html>

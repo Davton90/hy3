@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Designs — Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0a0a0f;--card:#15151f;--ink:#f0f0f5;--mut:#8a8aa0;--accent:#7b5cff}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+    background-image:radial-gradient(60% 50% at 15% 0%,rgba(123,92,255,.18),transparent 60%),
+      radial-gradient(60% 50% at 90% 10%,rgba(255,79,216,.14),transparent 60%)}
+  header{text-align:center;padding:8vh 5vw 4vh}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,7vw,5rem);font-weight:800;line-height:.95;
+    background:linear-gradient(120deg,#fff,#7b5cff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:12px;color:var(--mut);font-size:1rem;letter-spacing:.04em}
+  .bar{max-width:520px;margin:26px auto 0;display:flex;gap:10px}
+  input{flex:1;padding:13px 18px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
+    font-family:inherit;font-size:.95rem;outline:none}
+  input:focus{border-color:var(--accent)}
+  .rand{padding:13px 20px;border-radius:999px;border:1px solid #2a2a3a;background:#12121a;color:var(--ink);
+    cursor:pointer;font-family:inherit;font-size:.9rem;transition:.2s}
+  .rand:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .grid{max-width:1180px;margin:0 auto;padding:2vh 5vw 10vh;display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  a.card{position:relative;display:block;background:var(--card);border:1px solid #23232f;border-radius:16px;
+    padding:20px;color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+  a.card::before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
+    background:linear-gradient(135deg,rgba(123,92,255,.25),rgba(255,79,216,.18))}
+  a.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  a.card:hover::before{opacity:1}
+  .num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--accent);position:relative}
+  .name{margin-top:8px;font-size:.98rem;font-weight:500;line-height:1.3;position:relative;min-height:2.4em}
+  .go{margin-top:12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);position:relative}
+  .empty{text-align:center;color:var(--mut);padding:40px;grid-column:1/-1}
+  footer{text-align:center;color:var(--mut);font-size:.8rem;padding:4vh 5vw 8vh}
+</style>
+</head>
+<body>
+  <header>
+    <h1>100 Designs</h1>
+    <div class="sub">A handcrafted gallery — every page its own world. Click any tile to enter.</div>
+    <div class="bar">
+      <input id="q" type="text" placeholder="Cari judul… / search titles…" oninput="filter()">
+      <button class="rand" onclick="random()">Random</button>
+      <a class="rand" href="shots.html">Screenshots</a>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer>design-001 → design-100 · built as 100 standalone HTML files · <a href="shots.html" style="color:inherit">view screenshots &rarr;</a></footer>
+
+<script>
+const titles = [
+  'Aurora Drift','Concrete Verse','The Paper Hour','Neon Grid','Soft Bloom','Two Halves','Liquid Glass','Midnight Sun','Null State','Marble & Gold',
+  'Starfield','Solstice','Forest Floor','Blueprint','Pop Candy','Ink Wash','Glitch City','Sun & Shadow','Deep Ocean','Memphis',
+  'The Cover','Mesh Bloom','The Gazette','Holo','Velvet Night','Arcade','Botanica','Monolith','Sunset Stripes','Cosmic Swirl',
+  'Paper Craft','Plain Sans','Noir','Tropic','Vapor','Float Glass','Mirage','Swiss','Borealis','Postcard',
+  'Crimson','Pixel','Linen','Tokyo Neon','Cyanotype','Confetti','One Word','Gradient Type','Frost','Ember',
+  'Risograph','Clay','Zine','Obsidian','Geometry','Romance','Circuit','Cloud Nine','Field Order','Mosaic',
+  'Aqua','Sandstone','Neon Jungle','Polaroid','Midnight Mass','Marshmallow','Specimen','Midnight Blue','Panel','Silk',
+  'Topography','Kawaii','Aurora Lines','Terracotta','Tron','The Quarterly','Bubblegum','Wild','Chrome','Poster',
+  'Starlight','Papercut','On Air','Aquamarine','Lavender','Monospace Brutal','Gold Leaf','Citrus','Fog','Pebbles',
+  'Disco','Parchment','Hologram','Blossom','Voltage','Dune','Hot Pink','Slate','Eclipse','Finale'
+];
+const grid=document.getElementById('grid');
+function pad(n){return String(n).padStart(3,'0')}
+function build(list){
+  grid.innerHTML='';
+  if(!list.length){grid.innerHTML='<div class="empty">No match.</div>';return}
+  list.forEach(([i,t])=>{
+    const a=document.createElement('a');
+    a.className='card';a.href='design-'+pad(i)+'.html';
+    a.innerHTML='<div class="num">'+pad(i)+'</div><div class="name">'+t+'</div><div class="go">Open &rarr;</div>';
+    grid.appendChild(a);
+  });
+}
+function filter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=titles.map((t,i)=>[i+1,t]).filter(([i,t])=>t.toLowerCase().includes(q));
+  build(list);
+}
+function random(){const i=1+Math.floor(Math.random()*100);location.href='design-'+pad(i)+'.html'}
+build(titles.map((t,i)=>[i+1,t]));
+</script>
+</body>
+</html>

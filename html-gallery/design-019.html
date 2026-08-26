@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Ocean</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:#021a2e;color:#dff3ff;min-height:100vh;overflow:hidden;position:relative}
+  body::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 60% at 50% 0%,#0a4d6e,transparent 70%),linear-gradient(#021a2e,#010d18)}
+  .bub{position:absolute;bottom:-40px;border:1px solid rgba(180,230,255,.4);border-radius:50%;
+    animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vw}
+  h1{font-size:clamp(3rem,10vw,7rem);font-weight:800;line-height:.95;color:#bfeaff;
+    text-shadow:0 10px 50px rgba(0,120,180,.5)}
+  p{margin-top:20px;max-width:42ch;font-weight:300;font-size:1.15rem;line-height:1.7;opacity:.9}
+  a{margin-top:30px;padding:14px 40px;border-radius:999px;background:linear-gradient(135deg,#1ec8ff,#0a6e9e);
+    color:#021a2e;font-weight:600;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;
+    font-size:.78rem;box-shadow:0 14px 40px rgba(30,200,255,.4);transition:.25s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <script>
+    for(let i=0;i<18;i++){const b=document.createElement('div');b.className='bub';
+      const s=8+Math.random()*34;b.style.width=b.style.height=s+'px';
+      b.style.left=Math.random()*100+'%';
+      b.style.animationDuration=(8+Math.random()*10)+'s';
+      b.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(b);}
+  </script>
+  <div class="wrap">
+    <h1>Deep<br>Ocean</h1>
+    <p>Pressure, silence, and a slow blue weight. Down here the noise of the surface cannot follow you.</p>
+    <a href="index.html">Descend</a>
+  </div>
+</body>
+</html>

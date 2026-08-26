@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:linear-gradient(180deg,#0a4f5e,#0e7c8c 60%,#3fb8c4);
+    color:#eafcff;min-height:100vh;overflow:hidden;position:relative}
+  .ripple{position:absolute;border:2px solid rgba(255,255,255,.25);border-radius:50%;left:50%;top:60%;
+    transform:translate(-50%,-50%);animation:r 8s ease-out infinite}
+  .r2{animation-delay:2s}.r3{animation-delay:4s}.r4{animation-delay:6s}
+  @keyframes r{0%{width:0;height:0;opacity:.8}100%{width:140vmax;height:140vmax;opacity:0}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.4rem,13vw,10rem);font-weight:300;line-height:.95;color:#fff;
+    text-shadow:0 8px 40px rgba(0,0,0,.25)}
+  p{margin-top:18px;max-width:40ch;font-weight:300;font-size:1.15rem;line-height:1.7;opacity:.92}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;background:rgba(255,255,255,.18);color:#eafcff;
+    text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{background:rgba(255,255,255,.32)}
+</style>
+</head>
+<body>
+  <div class="ripple"></div><div class="ripple r2"></div><div class="ripple r3"></div><div class="ripple r4"></div>
+  <div class="wrap">
+    <h1>Aqua</h1>
+    <p>A single drop becomes a hundred rings. Stillness is just water deciding where to go next.</p>
+    <a href="index.html">Dive in</a>
+  </div>
+</body>
+</html>

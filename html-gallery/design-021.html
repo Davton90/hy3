@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#111;color:#fff;min-height:100vh;display:flex;
+    align-items:center;justify-content:center;padding:5vw}
+  .mag{width:min(440px,100%);aspect-ratio:3/4;background:linear-gradient(160deg,#ff3d00,#ff0055);
+    border-radius:6px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 40px 80px rgba(0,0,0,.5);position:relative;overflow:hidden}
+  .mag::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 40% at 80% 10%,rgba(255,255,255,.35),transparent 60%)}
+  .top{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.25em;
+    text-transform:uppercase;opacity:.9;z-index:2}
+  h1{font-family:'Anton',sans-serif;font-size:clamp(3.4rem,16vw,7rem);line-height:.86;
+    text-transform:uppercase;z-index:2;letter-spacing:.01em}
+  .mid{z-index:2;font-size:.8rem;line-height:1.5;max-width:24ch;opacity:.92}
+  .foot{z-index:2;display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:1px solid rgba(255,255,255,.4);padding-top:14px;font-size:.66rem;letter-spacing:.2em}
+  .issue{font-family:'Anton',sans-serif;font-size:2rem}
+</style>
+</head>
+<body>
+  <div class="mag">
+    <div class="top"><span>Issue 09</span><span>Quiet Revolt</span></div>
+    <h1>The<br>Cover</h1>
+    <div class="mid">Inside: why the loudest brands are learning to whisper, and what silence costs.</div>
+    <div class="foot"><span>Aug 2026</span><span class="issue">09</span></div>
+  </div>
+</body>
+</html>

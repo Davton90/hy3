@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Blue</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;background:linear-gradient(180deg,#0a1535,#16244f 70%,#22386e);
+    color:#dfe7ff;min-height:100vh;overflow:hidden;position:relative}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#cdf,transparent),
+    radial-gradient(1px 1px at 85% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent);
+    background-size:340px 340px;opacity:.8}
+  .moon{position:absolute;right:14%;top:18%;width:110px;height:110px;border-radius:50%;background:#eef3ff;
+    box-shadow:0 0 60px #cdd9ff,inset -18px -10px 0 rgba(0,0,0,.05)}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.4rem,12vw,9rem);font-weight:500;line-height:.95;font-style:italic}
+  p{margin-top:18px;max-width:40ch;font-size:1.3rem;line-height:1.6;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #aab8ff;color:#dfe7ff;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#aab8ff22}
+</style>
+</head>
+<body>
+  <div class="stars"></div><div class="moon"></div>
+  <div class="wrap">
+    <h1>Midnight<br>Blue</h1>
+    <p>The hour when the mind slows and the sky turns the color of a held breath.</p>
+    <a href="index.html">Stay awake</a>
+  </div>
+</body>
+</html>

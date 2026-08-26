@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starlight</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;background:#0a0e23;color:#f3e9c8;min-height:100vh;overflow:hidden;
+    position:relative;display:flex;align-items:center;justify-content:center}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.2}}
+  .moon{position:absolute;right:16%;top:16%;width:90px;height:90px;border-radius:50%;background:#f3e9c8;
+    box-shadow:0 0 50px #f3e9c855,inset -14px -8px 0 rgba(0,0,0,.08)}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:640px;padding:9vw}
+  .kick{letter-spacing:.5em;text-transform:uppercase;font-size:.7rem;color:#c9a96a}
+  h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:500;line-height:.95;font-style:italic;margin:12px 0}
+  p{margin:18px auto 0;max-width:40ch;font-size:1.3rem;line-height:1.6;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #c9a96a;color:#f3e9c8;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#c9a96a22}
+</style>
+</head>
+<body>
+  <script>
+    for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';
+      var sz=Math.random()*2.5+0.5;s.style.width=s.style.height=sz+'px';
+      s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=(-Math.random()*4)+'s';document.body.appendChild(s);}
+  </script>
+  <div class="moon"></div>
+  <div class="wrap">
+    <div class="kick">Nocturne</div>
+    <h1>Star&shy;light</h1>
+    <p>Gold on navy, the oldest luxury. A sky that has been admired longer than any empire.</p>
+    <a href="index.html">Look up</a>
+  </div>
+</body>
+</html>

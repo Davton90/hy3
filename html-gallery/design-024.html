@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holo</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',sans-serif;min-height:100vh;overflow:hidden;position:relative;
+    background:linear-gradient(115deg,#ff8ae0,#8ab6ff,#8affd6,#fff4a3,#ff8ae0);background-size:300% 300%;
+    animation:shift 12s ease infinite;display:flex;align-items:center;justify-content:center;padding:6vw}
+  @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .card{background:rgba(255,255,255,.35);backdrop-filter:blur(20px) saturate(180%);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.6);
+    border-radius:34px;padding:60px 64px;max-width:640px;text-align:center;
+    box-shadow:0 30px 80px rgba(120,80,200,.35)}
+  h1{font-size:clamp(3.4rem,11vw,8rem);font-weight:900;line-height:.9;letter-spacing:-.02em;
+    background:linear-gradient(120deg,#fff,#c9a3ff,#a3e6ff);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  p{margin-top:18px;font-size:1.1rem;font-weight:600;color:#3a2a5a;opacity:.9}
+  a{display:inline-block;margin-top:30px;padding:14px 40px;border-radius:999px;font-weight:600;
+    background:rgba(255,255,255,.5);color:#3a2a5a;text-decoration:none;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{background:#fff;transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>HOLO</h1>
+    <p>An iridescent surface that shifts as you move. Light, refracted into a thousand soft moods.</p>
+    <a href="index.html">Shimmer</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Bloom</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Quicksand',sans-serif;color:#5a4a6a;min-height:100vh;overflow:hidden;
+    background:linear-gradient(135deg,#ffd9ec 0%,#d9c2ff 45%,#c2f0ff 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.8;mix-blend-mode:multiply;
+    animation:bob 10s ease-in-out infinite}
+  .b1{width:380px;height:380px;background:#ffb3d9;left:-60px;top:10%}
+  .b2{width:320px;height:320px;background:#b3a3ff;right:5%;top:55%;animation-delay:-3s}
+  .b3{width:260px;height:260px;background:#a3e6ff;left:35%;bottom:-40px;animation-delay:-6s}
+  @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-26px) scale(1.05)}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6vw}
+  .card{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:36px;
+    padding:60px 60px;max-width:640px;text-align:center;backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px rgba(150,120,180,.35);animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;color:#7a5a9a;line-height:1}
+  p{margin-top:18px;font-size:1.1rem;line-height:1.6;color:#6a5a7a}
+  .row{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  a{padding:13px 32px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem}
+  .a1{background:#ff8fc7;color:#fff}.a2{background:rgba(255,255,255,.7);color:#7a5a9a}
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap"><div class="card">
+    <h1>Soft Bloom</h1>
+    <p>A softer internet is possible. One made of pastel fog, gentle motion, and room to breathe between thoughts.</p>
+    <div class="row"><a class="a1" href="index.html">Breathe</a><a class="a2" href="index.html">Learn more</a></div>
+  </div></div>
+</body>
+</html>

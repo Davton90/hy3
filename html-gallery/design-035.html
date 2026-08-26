@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vapor</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'VT323',monospace;background:linear-gradient(#2b1055,#7597de);color:#ffd9f3;
+    min-height:100vh;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+  .sun{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:300px;height:300px;
+    border-radius:50%;background:linear-gradient(#ffd36e,#ff5e8a);box-shadow:0 0 90px #ff5e8a;overflow:hidden}
+  .sun::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#2b1055 0 8px,transparent 8px 18px);top:50%}
+  .grid{position:absolute;inset:55% 0 0 0;background-image:linear-gradient(rgba(255,94,138,.6) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,94,138,.6) 1px,transparent 1px);background-size:46px 46px;
+    transform:perspective(280px) rotateX(66deg);transform-origin:top}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  h1{font-family:'Space Mono',monospace;font-size:clamp(2.6rem,11vw,7rem);color:#fff;letter-spacing:.04em;
+    text-shadow:3px 3px 0 #2de2e6}
+  p{font-size:1.5rem;margin-top:14px;color:#cdfaff}
+  a{display:inline-block;margin-top:26px;padding:12px 36px;border:2px solid #2de2e6;color:#2de2e6;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;transition:.2s}
+  a:hover{background:#2de2e6;color:#2b1055}
+</style>
+</head>
+<body>
+  <div class="sun"></div><div class="grid"></div>
+  <div class="wrap">
+    <h1>VAPOR</h1>
+    <p>aesthetic.exe is loading from 1995</p>
+    <a href="index.html">Enter mall</a>
+  </div>
+</body>
+</html>

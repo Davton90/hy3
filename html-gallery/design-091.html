@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disco</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Bungee',cursive;background:#0a0014;min-height:100vh;overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center}
+  .ball{position:absolute;width:50vmin;height:50vmin;left:50%;top:45%;transform:translate(-50%,-50%);
+    border-radius:50%;background:conic-gradient(#ff006e,#fb5607,#ffbe0b,#06d6a0,#118ab2,#8338ec,#ff006e);
+    filter:blur(30px);animation:spin 8s linear infinite,morph 6s ease-in-out infinite;opacity:.85}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  @keyframes morph{50%{border-radius:45% 55% 40% 60%/55% 45% 60% 40%}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:9vw}
+  h1{font-size:clamp(3rem,12vw,8rem);line-height:1;color:#fff;text-shadow:0 0 24px #ff006e}
+  p{font-family:sans-serif;margin-top:16px;font-size:1rem;color:#ffd1f3;letter-spacing:.05em}
+  a{display:inline-block;margin-top:26px;padding:14px 40px;background:#ff006e;color:#fff;text-decoration:none;
+    border-radius:999px;font-size:1rem;transition:.2s}
+  a:hover{transform:scale(1.06);background:#fb5607}
+</style>
+</head>
+<body>
+  <div class="ball"></div>
+  <div class="wrap">
+    <h1>DISCO</h1>
+    <p>one mirror ball, a thousand conversations</p>
+    <a href="index.html">Dance</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finale</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Syne',sans-serif;background:#050505;min-height:100vh;overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center}
+  .g{position:absolute;inset:-20%;background:conic-gradient(from 0deg,#ff006e,#fb5607,#ffbe0b,#06d6a0,#118ab2,#8338ec,#ff006e);
+    filter:blur(80px);opacity:.9;animation:spin 20s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.6rem,15vw,12rem);font-weight:800;line-height:.86;letter-spacing:-.02em;
+    background:linear-gradient(120deg,#fff,#ffbe0b,#ff006e,#8338ec);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  p{margin-top:20px;max-width:42ch;font-weight:400;font-size:1.1rem;line-height:1.7;color:#eee;font-family:'Syne',sans-serif}
+  a{display:inline-block;margin-top:30px;padding:15px 44px;border-radius:999px;background:#fff;color:#050505;
+    text-decoration:none;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.76rem;transition:.25s}
+  a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+  <div class="g"></div>
+  <div class="wrap">
+    <h1>FINALE</h1>
+    <p>One hundred small worlds, each its own color and mood. The last page is just the first you might open again.</p>
+    <a href="index.html">Begin again</a>
+  </div>
+</body>
+</html>

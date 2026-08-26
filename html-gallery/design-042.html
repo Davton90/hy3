@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Press Start 2P',cursive;background:#1a1c2c;color:#fff;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:6vw;overflow:hidden;position:relative}
+  .scene{position:absolute;inset:0;background:
+    linear-gradient(#41a6f6 0 60%,#2b2d4a 60% 100%);
+    image-rendering:pixelated}
+  .sun{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);width:120px;height:120px;
+    background:repeating-conic-gradient(#ffcd75 0 25%,#ff9f1c 0 50%);border-radius:4px;
+    box-shadow:0 0 0 8px #1a1c2c,0 0 0 16px #ffcd7555}
+  .hills{position:absolute;bottom:0;left:0;right:0;height:40%;
+    background:linear-gradient(#3b5d3a,#26331f);
+    clip-path:polygon(0 60%,15% 30%,30% 55%,50% 20%,70% 50%,85% 25%,100% 55%,100% 100%,0 100%)}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+  h1{font-size:clamp(1.4rem,5vw,3rem);line-height:1.5;color:#fff;text-shadow:4px 4px 0 #41a6f6}
+  p{font-size:.7rem;line-height:2;margin-top:24px;color:#ffcd75}
+  a{display:inline-block;margin-top:30px;font-size:.7rem;padding:16px 22px;background:#ef7d57;color:#1a1c2c;
+    text-decoration:none;transition:.2s}
+  a:hover{background:#ffcd75}
+</style>
+</head>
+<body>
+  <div class="scene"></div><div class="sun"></div><div class="hills"></div>
+  <div class="wrap">
+    <h1>PIXEL<br>SUNSET</h1>
+    <p>8-bit skies and a soundtrack of blips. Nostalgia, rendered at 16 colors.</p>
+    <a href="index.html">PRESS START</a>
+  </div>
+</body>
+</html>

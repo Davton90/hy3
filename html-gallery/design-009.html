@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Null State</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'JetBrains Mono',monospace;background:#0c0c0c;color:#cfcfcf;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:8vw}
+  .term{max-width:640px;width:100%;border-left:2px solid #2e2e2e;padding-left:26px}
+  .line{margin:8px 0;font-size:.95rem;line-height:1.7}
+  .c{color:#5ad17a}.y{color:#e0c34a}.b{color:#5aa9ff}.d{color:#555}
+  .cursor{display:inline-block;width:9px;height:1.1em;background:#5ad17a;vertical-align:bottom;
+    animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  h1{font-size:clamp(1.8rem,5vw,3rem);color:#fff;margin:6px 0 4px}
+  a{color:#5aa9ff;text-decoration:none;border-bottom:1px solid #5aa9ff55}
+  a:hover{color:#fff;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="line d">$ whoami</div>
+    <h1>NULL STATE</h1>
+    <div class="line"><span class="c">status</span>: waiting for input<span class="cursor"></span></div>
+    <div class="line"><span class="y">render</span>: minimal, intentional, quiet.</div>
+    <div class="line"><span class="b">note</span>: the absence of noise is a feature.</div>
+    <div class="line d">$ open --mode calm</div>
+    <div class="line">read more at <a href="index.html">/dev/slow</a> · <a href="index.html">~/focus</a></div>
+  </div>
+</body>
+</html>

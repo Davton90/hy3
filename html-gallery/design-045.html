@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyanotype</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Spectral',serif;background:#0d3b6e;color:#dbeafe;min-height:100vh;padding:6vw;
+    display:flex;align-items:center;justify-content:center}
+  .plate{width:min(560px,100%);aspect-ratio:3/4;background:#103a66;position:relative;overflow:hidden;
+    border:14px solid #f3ecd8;box-shadow:0 30px 70px rgba(0,0,0,.4);
+    background-image:radial-gradient(circle at 30% 30%,#bfe0ff 0 30%,transparent 31%),
+      radial-gradient(circle at 70% 60%,#bfe0ff 0 22%,transparent 23%),
+      radial-gradient(circle at 50% 80%,#bfe0ff 0 18%,transparent 19%)}
+  .branch{position:absolute;left:50%;top:0;width:4px;height:60%;background:#bfe0ff;transform:translateX(-50%)}
+  .leaf{position:absolute;width:60px;height:60px;background:#bfe0ff;border-radius:0 100% 0 100%;transform:rotate(25deg)}
+  .lf1{left:42%;top:30%}.lf2{right:38%;top:45%;transform:rotate(-35deg)}
+  .lf3{left:46%;top:60%;background:#9ecbff}
+  .cap{position:absolute;bottom:0;left:0;right:0;background:rgba(13,59,110,.7);color:#dbeafe;
+    text-align:center;padding:14px;font-style:italic;font-size:1.05rem}
+  .ttl{position:absolute;top:14px;left:14px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#bfe0ff;opacity:.8}
+</style>
+</head>
+<body>
+  <div class="plate">
+    <div class="ttl">Plate 07</div>
+    <div class="branch"></div>
+    <div class="leaf lf1"></div><div class="leaf lf2"></div><div class="leaf lf3"></div>
+    <div class="cap">Cyanotype — where the sun does the drawing.</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postcard</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#cfe9ea;min-height:100vh;display:flex;
+    align-items:center;justify-content:center;padding:6vw}
+  .card{width:min(560px,100%);background:#fff;padding:40px;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.18);
+    position:relative;transform:rotate(-1.5deg);background-image:repeating-linear-gradient(transparent 0 33px,#eef6f6 33px 34px)}
+  .stamp{position:absolute;top:18px;right:18px;width:70px;height:84px;border:2px dashed #b06;color:#b06;
+    display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;letter-spacing:.1em;
+    transform:rotate(6deg);padding:6px}
+  h1{font-family:'Caveat',cursive;font-size:clamp(2.6rem,9vw,4.4rem);color:#1b6b6b;line-height:1;margin-bottom:10px}
+  p{font-family:'Caveat',cursive;font-size:1.6rem;line-height:1.4;color:#234;margin-bottom:14px}
+  .meta{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    color:#789;border-top:1px solid #eee;padding-top:12px}
+  a{color:#b06;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="stamp">AIR<br>MAIL</div>
+    <h1>Wish you were here</h1>
+    <p>The light is softer than I expected, and the coffee arrives slowly. I am learning to like the waiting.</p>
+    <p>Send me a line when you can. The postbox is blue and a little crooked.</p>
+    <div class="meta"><span>From: the slow coast</span><span><a href="index.html">reply &rarr;</a></span></div>
+  </div>
+</body>
+</html>

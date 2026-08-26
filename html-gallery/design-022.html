@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesh Bloom</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Sora',sans-serif;color:#2a1a3a;min-height:100vh;overflow:hidden;position:relative;
+    background:
+      radial-gradient(40% 50% at 15% 20%,#ff9ed8,transparent 60%),
+      radial-gradient(45% 55% at 85% 25%,#9b8bff,transparent 60%),
+      radial-gradient(50% 60% at 75% 85%,#7be0ff,transparent 60%),
+      radial-gradient(45% 55% at 20% 80%,#ffd59e,transparent 60%),
+      #fdf3ff}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vw}
+  h1{font-size:clamp(3rem,11vw,8rem);font-weight:700;line-height:.9;
+    background:linear-gradient(120deg,#ff5db1,#7b5cff,#1ec8ff);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  p{margin-top:20px;max-width:40ch;font-size:1.1rem;line-height:1.65;color:#4a3a5a;font-weight:400}
+  a{margin-top:30px;padding:14px 40px;border-radius:999px;background:#2a1a3a;color:#fff;
+    text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;transition:.25s}
+  a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(123,92,255,.4)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mesh<br>Bloom</h1>
+    <p>Four colors, one soft collision. The gradient does the talking so the words can stay calm.</p>
+    <a href="index.html">Open</a>
+  </div>
+</body>
+</html>

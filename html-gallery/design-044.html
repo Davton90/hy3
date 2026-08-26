@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Neon</title>
+<link href="https://fonts.googleapis.com/css2?family=Rampart+One&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Zen Kaku Gothic New',sans-serif;background:#0a0014;color:#fff;min-height:100vh;
+    overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+  .sign{position:absolute;writing-mode:vertical-rl;font-size:clamp(2rem,7vw,4rem);font-weight:700;
+    letter-spacing:.1em;opacity:.9;text-shadow:0 0 14px currentColor}
+  .s1{left:6%;top:8%;color:#ff2e88;animation:fl 3s steps(1) infinite}
+  .s2{right:7%;top:14%;color:#2ee6ff;animation:fl 2.4s steps(1) infinite .5s}
+  .s3{left:14%;bottom:8%;color:#ffe600;animation:fl 3.4s steps(1) infinite 1s}
+  @keyframes fl{50%{opacity:.25}}
+  .wrap{position:relative;z-index:2;text-align:center}
+  h1{font-family:'Rampart One',cursive;font-size:clamp(3rem,12vw,9rem);line-height:1;
+    background:linear-gradient(120deg,#ff2e88,#2ee6ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 20px rgba(255,46,136,.4))}
+  p{margin-top:18px;font-size:1.05rem;opacity:.85}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:2px solid #ff2e88;color:#ff2e88;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;border-radius:6px;transition:.25s}
+  a:hover{background:#ff2e88;color:#0a0014;box-shadow:0 0 24px #ff2e88}
+</style>
+</head>
+<body>
+  <div class="sign s1">&#26410;&#26469;</div>
+  <div class="sign s2">&#12493;&#12458;&#12531;</div>
+  <div class="sign s3">&#22810;&#23064;</div>
+  <div class="wrap">
+    <h1>NEON<br>TOKYO</h1>
+    <p>Rain on asphalt, a thousand signs, and the hum of a city that never dims.</p>
+    <a href="index.html">Cross the street</a>
+  </div>
+</body>
+</html>

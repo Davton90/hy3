@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Poppins',sans-serif;background:#0e0e12;color:#fff;min-height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .g{position:absolute;opacity:.9}
+  .tri{width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;
+    border-bottom:150px solid #ff5d73;left:8%;top:14%;animation:fl 7s ease-in-out infinite}
+  .circ{width:150px;height:150px;border-radius:50%;background:#ffd23f;right:10%;top:18%;animation:fl 9s ease-in-out infinite reverse}
+  .sq{width:130px;height:130px;background:#3da6ff;left:16%;bottom:12%;transform:rotate(18deg);animation:fl 8s ease-in-out infinite}
+  .ring{width:120px;height:120px;border:14px solid #06d6a0;border-radius:50%;right:16%;bottom:16%;animation:spin 16s linear infinite}
+  @keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(12deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wrap{position:relative;z-index:2;text-align:center}
+  h1{font-size:clamp(3rem,11vw,8rem);font-weight:800;line-height:.9}
+  h1 span{color:#ffd23f}
+  p{margin:18px auto 0;max-width:38ch;font-weight:600;opacity:.85}
+  a{display:inline-block;margin-top:26px;padding:13px 38px;background:#ff5d73;color:#fff;text-decoration:none;
+    border-radius:999px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;transition:.2s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="g tri"></div><div class="g circ"></div><div class="g sq"></div><div class="g ring"></div>
+  <div class="wrap">
+    <h1>GEO<span>METRY</span></h1>
+    <p>Triangles, circles, squares — the alphabet of form. Everything else is a sentence.</p>
+    <a href="index.html">Compose</a>
+  </div>
+</body>
+</html>

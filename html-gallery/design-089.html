@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fog</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#d9dde0;color:#5a6066;min-height:100vh;overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center}
+  .fog{position:absolute;inset:0;background:
+    radial-gradient(50% 50% at 30% 30%,rgba(255,255,255,.8),transparent 60%),
+    radial-gradient(50% 50% at 70% 60%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(40% 40% at 50% 80%,rgba(255,255,255,.6),transparent 60%);
+    animation:drift 14s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-14px)}}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:600px;padding:9vw}
+  h1{font-size:clamp(3rem,11vw,8rem);font-weight:300;letter-spacing:.04em;color:#3a4046;line-height:1}
+  p{margin-top:20px;font-weight:300;font-size:1.15rem;line-height:1.7;opacity:.85}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #8a9096;color:#5a6066;
+    text-decoration:none;border-radius:999px;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#fff;color:#3a4046}
+</style>
+</head>
+<body>
+  <div class="fog"></div>
+  <div class="wrap">
+    <h1>Fog</h1>
+    <p>Not absence, but softness. The world is still there, just agreeably out of focus for a while.</p>
+    <a href="index.html">Wait it out</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Sun</title>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Grotesk',sans-serif;color:#ffd9f3;min-height:100vh;overflow:hidden;
+    background:linear-gradient(#1a0033 0%,#3a006b 45%,#7a1f6b 70%,#ff5e8a 100%)}
+  .sun{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:46vmin;height:46vmin;
+    border-radius:50%;background:linear-gradient(#ffd36e,#ff5e8a);
+    box-shadow:0 0 80px #ff5e8a,0 0 160px #ff2c9c;overflow:hidden}
+  .sun::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(#1a0033 0 6px,transparent 6px 14px);top:48%}
+  .grid{position:absolute;inset:50% 0 0 0;
+    background-image:linear-gradient(rgba(255,94,138,.5) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,94,138,.5) 1px,transparent 1px);
+    background-size:40px 40px;transform:perspective(300px) rotateX(64deg);transform-origin:top;opacity:.8}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-start;padding-top:14vh;text-align:center}
+  h1{font-family:'Monoton',cursive;font-size:clamp(2.6rem,9vw,6.5rem);color:#ffe9fb;
+    text-shadow:0 0 20px #ff2c9c;line-height:1.1}
+  p{margin-top:18px;max-width:36ch;opacity:.9;line-height:1.6}
+  a{margin-top:26px;padding:13px 38px;border:2px solid #ffd36e;border-radius:6px;color:#ffe9fb;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;transition:.25s}
+  a:hover{background:#ffd36e;color:#3a006b}
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="grid"></div>
+  <div class="wrap">
+    <h1>MIDNIGHT<br>SUN</h1>
+    <p>Somewhere the night is warm and the horizon glows with a sun that refuses to set.</p>
+    <a href="index.html">Cruise</a>
+  </div>
+</body>
+</html>

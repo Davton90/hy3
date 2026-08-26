@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pebbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Nunito',sans-serif;background:#eaf3ee;color:#3a5a4a;min-height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .stone{position:absolute;border-radius:48% 52% 55% 45%/55% 45% 55% 45%;box-shadow:inset -8px -8px 0 rgba(0,0,0,.04)}
+  .s1{width:220px;height:200px;background:#bfe0cf;left:-30px;top:14%}
+  .s2{width:170px;height:160px;background:#cfe2d6;right:6%;bottom:10%;transform:rotate(20deg)}
+  .s3{width:120px;height:120px;background:#a8d8c0;left:22%;bottom:6%}
+  .card{position:relative;z-index:2;background:#fff;border-radius:40px;padding:54px 58px;max-width:560px;text-align:center;
+    box-shadow:0 24px 0 #bfe0cf,0 40px 60px rgba(100,150,120,.25)}
+  h1{font-size:clamp(3rem,9vw,6rem);font-weight:900;color:#3a8a6a;line-height:1}
+  p{margin-top:16px;font-size:1.1rem;font-weight:700;line-height:1.5;color:#3a5a4a}
+  a{display:inline-block;margin-top:26px;padding:14px 38px;background:#3a8a6a;color:#fff;text-decoration:none;
+    border-radius:999px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.78rem;transition:.2s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="stone s1"></div><div class="stone s2"></div><div class="stone s3"></div>
+  <div class="card">
+    <h1>Pebbles</h1>
+    <p>Smoothed by time, rounded by patience. The most comforting shapes are the ones water made.</p>
+    <a href="index.html">Collect</a>
+  </div>
+</body>
+</html>

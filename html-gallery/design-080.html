@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Archivo',sans-serif;background:#111;color:#fff;min-height:100vh;display:flex;
+    align-items:center;justify-content:center;padding:5vw}
+  .poster{width:min(520px,100%);aspect-ratio:3/4;background:#ff4400;padding:34px;display:flex;
+    flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px rgba(0,0,0,.5);
+    transform:rotate(-2deg);position:relative}
+  .poster::after{content:"";position:absolute;inset:8px;border:2px solid #fff;pointer-events:none}
+  .top{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+  h1{font-family:'Archivo Black',sans-serif;font-size:clamp(3rem,15vw,7rem);line-height:.86;
+    text-transform:uppercase;color:#fff}
+  h1 em{font-style:normal;color:#111}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:.7rem;
+    letter-spacing:.2em;text-transform:uppercase;border-top:2px solid #fff;padding-top:12px}
+  .big{font-family:'Archivo Black',sans-serif;font-size:2rem}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="top">Exhibition · Hall B</div>
+    <h1>MAKE<br><em>NOISE</em><br>QUIETLY</h1>
+    <div class="foot"><span>Oct 12</span><span class="big">26</span></div>
+  </div>
+</body>
+</html>

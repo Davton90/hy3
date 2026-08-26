@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropic</title>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Manrope:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Manrope',sans-serif;color:#063b2e;min-height:100vh;overflow:hidden;
+    background:linear-gradient(160deg,#a8f0c6,#34d8a0 55%,#0fae8e)}
+  .leaf{position:absolute;width:200px;height:200px;background:#0b8f6e;border-radius:0 100% 0 100%;opacity:.6}
+  .a{left:-40px;top:10%;transform:rotate(20deg)}
+  .b{right:-30px;bottom:8%;transform:rotate(-30deg);background:#0fae8e}
+  .c{right:20%;top:12%;width:120px;height:120px;background:#063b2e;opacity:.4;transform:rotate(60deg)}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vw}
+  h1{font-family:'Mochiy Pop One',sans-serif;font-size:clamp(3rem,11vw,8rem);color:#fff;
+    line-height:.95;text-shadow:0 8px 0 #0b8f6e}
+  p{margin-top:18px;max-width:38ch;font-size:1.1rem;color:#063b2e;background:rgba(255,255,255,.4);
+    padding:14px 20px;border-radius:18px;font-weight:500}
+  a{margin-top:28px;padding:15px 42px;background:#063b2e;color:#a8f0c6;text-decoration:none;
+    border-radius:999px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;transition:.2s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="leaf a"></div><div class="leaf b"></div><div class="leaf c"></div>
+  <div class="wrap">
+    <h1>TROPIC</h1>
+    <p>Humid, green, and alive. A design that smells faintly of rain on hot leaves.</p>
+    <a href="index.html">Go outside</a>
+  </div>
+</body>
+</html>

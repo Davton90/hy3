@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glitch City</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Mono',monospace;background:#050008;color:#eaeaff;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .scan{position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+  h1{font-size:clamp(2.6rem,11vw,8rem);font-weight:700;letter-spacing:.05em;position:relative;
+    text-shadow:2px 0 #ff003c,-2px 0 #00e5ff;animation:gl 2.6s infinite}
+  @keyframes gl{0%,92%,100%{transform:translate(0,0)}93%{transform:translate(-4px,2px)}95%{transform:translate(4px,-2px)}97%{transform:translate(-3px,0)}}
+  h1::before,h1::after{content:"GLITCH CITY";position:absolute;left:0;top:0;width:100%;overflow:hidden}
+  h1::before{color:#ff003c;animation:glx 3s infinite;clip-path:inset(0 0 55% 0)}
+  h1::after{color:#00e5ff;animation:glx 2.4s infinite reverse;clip-path:inset(55% 0 0 0)}
+  @keyframes glx{0%,90%,100%{transform:translate(0)}92%{transform:translate(-8px)}94%{transform:translate(8px)}}
+  p{margin-top:22px;max-width:38ch;text-align:center;opacity:.8;line-height:1.6}
+  a{display:inline-block;margin-top:26px;padding:13px 36px;border:1px solid #00e5ff;color:#00e5ff;
+    text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.2s}
+  a:hover{background:#00e5ff;color:#050008}
+  .wrap{position:relative;z-index:2;text-align:center;padding:8vw}
+</style>
+</head>
+<body>
+  <div class="scan"></div>
+  <div class="wrap">
+    <h1>GLITCH CITY</h1>
+    <p>The signal breaks; in the fracture, a stranger beauty appears. Welcome to the static.</p>
+    <a href="index.html">Reconnect</a>
+  </div>
+</body>
+</html>

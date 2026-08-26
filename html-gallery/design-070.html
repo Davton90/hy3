@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silk</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Sora',sans-serif;background:#1a0f1f;min-height:100vh;overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center}
+  .silk{position:absolute;inset:-30%;background:
+    radial-gradient(40% 60% at 30% 30%,#ff6ec7,transparent 60%),
+    radial-gradient(50% 50% at 70% 60%,#7a5cff,transparent 60%),
+    radial-gradient(40% 50% at 50% 90%,#ffb86c,transparent 60%);
+    filter:blur(40px);animation:flow 14s ease-in-out infinite;mix-blend-mode:screen}
+  @keyframes flow{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.1)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.4rem,12vw,9rem);font-weight:300;line-height:.95;color:#fff;
+    text-shadow:0 10px 40px rgba(0,0,0,.3)}
+  p{margin-top:18px;max-width:40ch;font-weight:300;font-size:1.15rem;line-height:1.7;color:#f3dff0}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;border-radius:999px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{background:rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+  <div class="silk"></div>
+  <div class="wrap">
+    <h1>Silk</h1>
+    <p>A gradient that moves like fabric, catching light at every fold. Soft power, no hard edges.</p>
+    <a href="index.html">Touch</a>
+  </div>
+</body>
+</html>

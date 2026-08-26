@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eclipse</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cinzel',serif;background:#0a0a0c;color:#e8e2d0;min-height:100vh;overflow:hidden;
+    position:relative;display:flex;align-items:center;justify-content:center}
+  .sky{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,#1a1a22,#0a0a0c)}
+  .eclipse{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;
+    background:#0a0a0c;box-shadow:0 0 0 6px #2a2a33,0 0 80px 10px rgba(255,200,120,.25);
+    display:flex;align-items:center;justify-content:center}
+  .eclipse::before{content:"";position:absolute;width:222px;height:222px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#ffd27a,transparent 55%);opacity:.5}
+  .ring{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:340px;height:340px;border:1px solid rgba(255,200,120,.25);
+    border-radius:50%;animation:spin 24s linear infinite}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .wrap{position:relative;z-index:2;text-align:center;padding:9vw;margin-top:30vh}
+  h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:700;line-height:.95}
+  p{margin-top:18px;max-width:40ch;font-size:1.05rem;line-height:1.7;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #b8902f;color:#e8e2d0;
+    text-decoration:none;letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#b8902f;color:#0a0a0c}
+</style>
+</head>
+<body>
+  <div class="sky"></div><div class="eclipse"></div><div class="ring"></div>
+  <div class="wrap">
+    <h1>Eclipse</h1>
+    <p>For a few minutes the sun remembers it is also shadow. The world goes quiet to watch.</p>
+    <a href="index.html">Look up</a>
+  </div>
+</body>
+</html>

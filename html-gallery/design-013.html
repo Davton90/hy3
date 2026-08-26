@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forest Floor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Work+Sans:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Work Sans',sans-serif;min-height:100vh;color:#e8f0e4;overflow:hidden;
+    background:radial-gradient(70% 70% at 50% 120%,#1f3d24,transparent 70%),linear-gradient(160deg,#0c1a10,#16291a)}
+  .leaf{position:absolute;border-radius:0 50% 50% 50%;opacity:.5;filter:blur(2px);transform:rotate(45deg)}
+  .l1{width:160px;height:160px;background:#3f7d4e;left:8%;top:18%;animation:sway 7s ease-in-out infinite}
+  .l2{width:110px;height:110px;background:#2f5f3a;right:14%;top:60%;animation:sway 9s ease-in-out infinite reverse}
+  .l3{width:80px;height:80px;background:#5aa05f;left:24%;bottom:12%;animation:sway 6s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(60deg) translateY(-18px)}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:8vw}
+  h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,10vw,7rem);line-height:.95;color:#dff0d8}
+  p{margin-top:20px;max-width:40ch;font-weight:300;font-size:1.1rem;line-height:1.7;opacity:.85}
+  .pill{margin-top:30px;padding:13px 36px;border:1px solid #6fae72;border-radius:999px;color:#cfe9d0;
+    text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  .pill:hover{background:#6fae7222}
+</style>
+</head>
+<body>
+  <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div>
+  <div class="wrap">
+    <h1>Forest<br>Floor</h1>
+    <p>Beneath the canopy the world moves slowly, in moss and patience, in the soft breath of things that outlive us.</p>
+    <a class="pill" href="index.html">Walk softly</a>
+  </div>
+</body>
+</html>

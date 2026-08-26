@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Lines</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Sora',sans-serif;background:#050a14;color:#dff3ff;min-height:100vh;overflow:hidden;position:relative}
+  .line{position:absolute;left:-10%;width:120%;height:3px;border-radius:3px;filter:blur(1px);opacity:.8;
+    animation:wave 9s ease-in-out infinite}
+  .l1{top:30%;background:linear-gradient(90deg,transparent,#2ee6a6,transparent);animation-delay:0s}
+  .l2{top:45%;background:linear-gradient(90deg,transparent,#3da6ff,transparent);animation-delay:-2s}
+  .l3{top:60%;background:linear-gradient(90deg,transparent,#a36bff,transparent);animation-delay:-4s}
+  .l4{top:75%;background:linear-gradient(90deg,transparent,#2ee6c8,transparent);animation-delay:-6s}
+  @keyframes wave{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-16px) scaleX(.96)}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3rem,12vw,9rem);font-weight:200;letter-spacing:.08em;line-height:.95}
+  p{margin-top:18px;max-width:40ch;font-weight:200;font-size:1.15rem;line-height:1.7;opacity:.9}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;border:1px solid #2ee6a6;color:#dff3ff;
+    text-decoration:none;border-radius:999px;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;transition:.25s}
+  a:hover{background:#2ee6a6;color:#050a14}
+</style>
+</head>
+<body>
+  <div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div>
+  <div class="wrap">
+    <h1>AURORA</h1>
+    <p>Ribbons of light drawn across a dark sky, weightless and precise. A calmer kind of spectacle.</p>
+    <a href="index.html">Watch</a>
+  </div>
+</body>
+</html>

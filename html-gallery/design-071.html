@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topography</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Grotesk',sans-serif;background:#e7eef0;color:#1c2b30;min-height:100vh;
+    overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+  .topo{position:absolute;inset:0;opacity:.5;
+    background:repeating-radial-gradient(circle at 30% 60%,transparent 0 26px,#3a6b73 26px 28px),
+      repeating-radial-gradient(circle at 70% 35%,transparent 0 20px,#3a6b73 20px 22px)}
+  .wrap{position:relative;z-index:2;text-align:center;max-width:640px;padding:9vw;
+    background:rgba(231,238,240,.7);border:1px solid #3a6b7355;backdrop-filter:blur(4px)}
+  h1{font-size:clamp(3rem,11vw,8rem);font-weight:700;line-height:.95;letter-spacing:-.02em}
+  p{margin:18px auto 0;max-width:40ch;font-size:1.05rem;line-height:1.6}
+  a{display:inline-block;margin-top:28px;padding:13px 38px;background:#1c2b30;color:#e7eef0;text-decoration:none;
+    border-radius:999px;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;transition:.2s}
+  a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+  <div class="topo"></div>
+  <div class="wrap">
+    <h1>TOPO</h1>
+    <p>Every line is a contour, a level of height. The map is just the land, described patiently.</p>
+    <a href="index.html">Climb</a>
+  </div>
+</body>
+</html>

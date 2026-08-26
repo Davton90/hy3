@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquamarine</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:linear-gradient(180deg,#0d6e7a,#1fb5b5 60%,#7fe3d6);
+    color:#eafdfb;min-height:100vh;overflow:hidden;position:relative}
+  .wave{position:absolute;left:0;right:0;bottom:0;height:40%;background:#0d6e7a;opacity:.4;
+    border-radius:50% 50% 0 0/100% 100% 0 0;animation:sw 8s ease-in-out infinite}
+  .wave2{height:32%;background:#1fb5b5;opacity:.5;animation-delay:-2s;animation-duration:10s}
+  @keyframes sw{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .bub{position:absolute;border:1px solid rgba(255,255,255,.4);border-radius:50%;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:9vw}
+  h1{font-size:clamp(3.2rem,12vw,9rem);font-weight:300;line-height:.95;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.2)}
+  p{margin-top:18px;max-width:40ch;font-weight:300;font-size:1.15rem;line-height:1.7;opacity:.95}
+  a{display:inline-block;margin-top:28px;padding:14px 40px;background:rgba(255,255,255,.18);color:#eafdfb;
+    text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.74rem;transition:.25s}
+  a:hover{background:rgba(255,255,255,.32)}
+</style>
+</head>
+<body>
+  <script>
+    for(var i=0;i<14;i++){var b=document.createElement('div');b.className='bub';
+      var s=8+Math.random()*26;b.style.width=b.style.height=s+'px';b.style.left=Math.random()*100+'%';
+      b.style.animationDuration=(8+Math.random()*9)+'s';b.style.animationDelay=(-Math.random()*12)+'s';
+      document.body.appendChild(b);}
+  </script>
+  <div class="wave"></div><div class="wave2"></div>
+  <div class="wrap">
+    <h1>Aqua&shy;marine</h1>
+    <p>The color between sky and sea, where the horizon forgets which is which.</p>
+    <a href="index.html">Dive</a>
+  </div>
+</body>
+</html>
